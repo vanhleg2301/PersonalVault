@@ -1,30 +1,46 @@
 {
   "expo": {
-    "name": "personal-vault",
+    "name": "Personal Vault",
     "slug": "personal-vault",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0f0f0f"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.personalvault.app",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Dùng Face ID để mở khóa vault của bạn"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0f0f0f"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Dùng Face ID để mở khóa vault của bạn"
+        }
+      ]
+    ],
+    "scheme": "personal-vault",
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
